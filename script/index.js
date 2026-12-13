@@ -839,6 +839,52 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         /**
+         * 터치 스와이프로 슬라이드 이동
+         * (모바일에서는 이전·다음 버튼이 숨겨지므로 필수)
+         */
+        const slidesTrack = mainVisual.querySelector(".main-visual__slides");
+        const SWIPE_THRESHOLD = 50;
+        let swipeStartX = null;
+        let swipeStartY = null;
+
+        slidesTrack?.addEventListener("pointerdown", (event) => {
+            if (event.pointerType === "mouse") {
+                return;
+            }
+
+            swipeStartX = event.clientX;
+            swipeStartY = event.clientY;
+        });
+
+        slidesTrack?.addEventListener("pointerup", (event) => {
+            if (swipeStartX === null || swipeStartY === null) {
+                return;
+            }
+
+            const deltaX = event.clientX - swipeStartX;
+            const deltaY = event.clientY - swipeStartY;
+
+            swipeStartX = null;
+            swipeStartY = null;
+
+            // 세로 스크롤 의도이거나 이동 거리가 짧으면 무시
+            if (Math.abs(deltaX) < SWIPE_THRESHOLD || Math.abs(deltaX) < Math.abs(deltaY)) {
+                return;
+            }
+
+            if (deltaX < 0) {
+                showNextSlide();
+            } else {
+                showPreviousSlide();
+            }
+        });
+
+        slidesTrack?.addEventListener("pointercancel", () => {
+            swipeStartX = null;
+            swipeStartY = null;
+        });
+
+        /**
          * 다른 브라우저 탭으로 이동한 경우
          * 자동 재생과 진행 바 일시정지
          */

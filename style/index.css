@@ -777,6 +777,11 @@ main {
   inset: 0;
 }
 
+/* 가로 스와이프는 JS가 처리하고, 세로 스크롤은 브라우저에 맡김 */
+.main-visual__slides {
+  touch-action: pan-y;
+}
+
 .main-visual__slide {
   z-index: 0;
   visibility: hidden;
