@@ -7,7 +7,11 @@
 
 **배포 링크**: https://codebyseri.github.io/laneige/
 
-<!-- TODO: 스크린샷 또는 GIF 추가 (예: docs/preview-desktop.png, docs/preview-mobile.png) -->
+<p>
+  <img src="docs/preview-desktop.jpg" alt="데스크톱 메인 화면" width="72%">
+  &nbsp;
+  <img src="docs/preview-mobile.jpg" alt="모바일 메인 화면" width="22%">
+</p>
 
 ## 페이지 구성
 
@@ -59,13 +63,6 @@
 ├── style/
 │   ├── index.css
 │   └── water-bank.css
-└── images/
+├── images/
+└── docs/              # README 스크린샷
 ```
-
-## 회고
-
-<!-- TODO: 직접 작성해 주세요. 예시 항목:
-- 리디자인 의도: 기존 사이트에서 불편했던 점과 어떻게 바꿨는지
-- 가장 어려웠던 문제와 해결 과정 (예: 메가메뉴 hover/클릭/키보드 상태 동기화)
-- 다음에 개선하고 싶은 점 (예: 이미지 최적화, 공통 헤더 분리, 제품 상세 페이지)
--->
